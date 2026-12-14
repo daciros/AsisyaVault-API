@@ -1,0 +1,34 @@
+$kind: http-request
+name: POST /Orders (Con OrderDetails)
+url: "{{baseUrl}}/Orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerId": "{{customer_id}}",
+      "employeeId": "{{employee_id}}",
+      "shipVia": "{{shipper_id}}",
+      "freight": 45.50,
+      "shipName": "Sede Principal Asisya",
+      "shipCity": "Bogotá",
+      "shipCountry": "Colombia",
+      "details": [
+        {
+          "productId": "{{product_id}}",
+          "unitPrice": 4500.00,
+          "quantity": 2,
+          "discount": 0.05
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      if (json.orderId) pm.environment.set('order_id', json.orderId);
+    language: text/javascript
+order: 1000

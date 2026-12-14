@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /Category (SERVIDORES)
+url: "{{baseUrl}}/Category"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "categoryName": "SERVIDORES",
+      "description": "Servidores dedicados y rack",
+      "pictureBase64": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.test('Retorna categoryId GUID', () => pm.expect(json.categoryId).to.be.a('string'));
+      if (json.categoryId) pm.environment.set('category_id', json.categoryId);
+    language: text/javascript
+order: 1000

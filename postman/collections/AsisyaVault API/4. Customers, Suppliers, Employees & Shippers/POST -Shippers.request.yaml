@@ -1,0 +1,20 @@
+$kind: http-request
+name: POST /Shippers
+url: "{{baseUrl}}/Shippers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "companyName": "Servientrega Express",
+      "phone": "+57 601 7700200"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      if (pm.response.json().shipperId) pm.environment.set('shipper_id', pm.response.json().shipperId);
+    language: text/javascript
+order: 5000

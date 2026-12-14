@@ -1,0 +1,17 @@
+$kind: http-request
+name: PUT /Products/:id
+url: "{{baseUrl}}/Products/{{product_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "productName": "Servidor Dell PowerEdge R750 XS",
+      "categoryId": "{{category_id}}",
+      "unitPrice": 4899.99,
+      "unitsInStock": 12,
+      "discontinued": false
+    }
+order: 5000

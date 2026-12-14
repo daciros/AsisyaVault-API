@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /Products/:id
+url: "{{baseUrl}}/Products/{{product_id}}"
+method: GET
+order: 4000

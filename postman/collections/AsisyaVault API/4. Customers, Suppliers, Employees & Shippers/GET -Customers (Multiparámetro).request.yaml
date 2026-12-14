@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /Customers (Multiparámetro)
+url: "{{baseUrl}}/Customers?page=1&size=20&country=Colombia&city=Bogotá&sortBy=companyName&sortDir=asc"
+method: GET
+order: 2000

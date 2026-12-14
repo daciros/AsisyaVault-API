@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /Customers
+url: "{{baseUrl}}/Customers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "companyName": "Asisya Enterprise SAS",
+      "contactName": "Laura Gómez",
+      "city": "Bogotá",
+      "country": "Colombia",
+      "phone": "+57 601 5550101"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      if (pm.response.json().customerId) pm.environment.set('customer_id', pm.response.json().customerId);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-request
+name: POST /Auth/login
+url: "{{baseUrl}}/Auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{username}}",
+      "password": "{{password}}",
+      "terminalId": "{{terminalId}}",
+      "criterio": "login"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.test('Retorna token JWT', () => pm.expect(json.token).to.be.a('string').and.not.empty);
+      if (json.token) pm.environment.set('jwt_token', json.token);
+    language: text/javascript
+order: 1000

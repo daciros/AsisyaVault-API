@@ -1,0 +1,15 @@
+$kind: http-request
+name: PUT /Category/:id
+url: "{{baseUrl}}/Category/{{category_id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "categoryName": "SERVIDORES",
+      "description": "Servidores empresariales actualizados",
+      "pictureBase64": null
+    }
+order: 3000

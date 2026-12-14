@@ -1,0 +1,21 @@
+$kind: http-request
+name: POST /Product/bulk (100.000 productos)
+url: "{{baseUrl}}/Product/bulk"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "count": 100000,
+      "categoryId": "{{category_id}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.test('Insertó 100.000 productos', () => pm.expect(json.insertedCount).to.eql(100000));
+    language: text/javascript
+order: 2000

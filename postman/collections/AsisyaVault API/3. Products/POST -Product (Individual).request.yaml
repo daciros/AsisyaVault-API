@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /Product (Individual)
+url: "{{baseUrl}}/Product"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "productName": "Servidor Dell PowerEdge R750",
+      "categoryId": "{{category_id}}",
+      "unitPrice": 4500.00,
+      "unitsInStock": 15,
+      "discontinued": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      if (json.productId) pm.environment.set('product_id', json.productId);
+    language: text/javascript
+order: 1000

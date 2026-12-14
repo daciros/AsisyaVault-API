@@ -1,0 +1,11 @@
+$kind: collection
+description: Colección completa de pruebas para AsisyaVault API (.NET 8 + PostgreSQL) con captura automática de JWT e IDs GUID.
+variables:
+  baseUrl: ""
+  jwt_token: ""
+auth:
+  - id: 7465f974-ec78-41d0-a4eb-5356dc28ea6c
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{jwt_token}}"

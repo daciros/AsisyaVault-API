@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /OrderDetails (Consulta personalizada)
+url: "{{baseUrl}}/OrderDetails?page=1&size=20&orderId={{order_id}}&hasDiscount=true"
+method: GET
+order: 3000

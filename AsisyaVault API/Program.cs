@@ -91,6 +91,24 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+// Aplicar migraciones pendientes automáticamente al iniciar (crea BD, tablas y columnas faltantes)
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AsisyaVaultDbContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DbMigration");
+    try
+    {
+        logger.LogInformation("Verificando y aplicando migraciones pendientes de PostgreSQL...");
+        db.Database.Migrate();
+        logger.LogInformation("Base de datos sincronizada correctamente.");
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Error al aplicar migraciones automáticas en PostgreSQL.");
+        throw;
+    }
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

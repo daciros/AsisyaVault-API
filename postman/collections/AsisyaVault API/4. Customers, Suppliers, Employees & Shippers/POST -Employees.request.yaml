@@ -1,0 +1,23 @@
+$kind: http-request
+name: POST /Employees
+url: "{{baseUrl}}/Employees"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "firstName": "David",
+      "lastName": "Ciros",
+      "title": "Software Engineer",
+      "city": "Bogotá",
+      "country": "Colombia"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      if (pm.response.json().employeeId) pm.environment.set('employee_id', pm.response.json().employeeId);
+    language: text/javascript
+order: 4000

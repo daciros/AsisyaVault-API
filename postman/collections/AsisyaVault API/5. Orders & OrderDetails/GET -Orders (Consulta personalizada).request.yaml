@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /Orders (Consulta personalizada)
+url: "{{baseUrl}}/Orders?page=1&size=20&shipCountry=Colombia&minFreight=10&sortBy=freight&sortDir=desc"
+method: GET
+order: 2000

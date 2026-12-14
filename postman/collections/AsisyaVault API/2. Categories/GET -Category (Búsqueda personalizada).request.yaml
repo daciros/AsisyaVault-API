@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET /Category (Búsqueda personalizada)
+url: "{{baseUrl}}/Category?page=1&size=20&search=SERVIDORES&sortBy=categoryName&sortDir=asc"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.test('Respuesta paginada', () => pm.expect(json).to.have.keys(['items', 'totalCount', 'page', 'size']));
+    language: text/javascript
+order: 2000
