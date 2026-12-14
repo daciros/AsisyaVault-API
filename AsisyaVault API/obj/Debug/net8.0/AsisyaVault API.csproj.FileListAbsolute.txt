@@ -1,0 +1,123 @@
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/appsettings.Development.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/appsettings.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API.staticwebassets.endpoints.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API.deps.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API.runtimeconfig.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/AsisyaVault API.pdb
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Npgsql.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.csproj.AssemblyReference.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/rpswa.dswa.cache.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.GeneratedMSBuildEditorConfig.editorconfig
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.AssemblyInfoInputs.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.AssemblyInfo.cs
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.csproj.CoreCompileInputs.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.MvcApplicationPartsAssemblyInfo.cs
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.MvcApplicationPartsAssemblyInfo.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/rjimswa.dswa.cache.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/scopedcss/bundle/AsisyaVault API.styles.css
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/staticwebassets.build.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/staticwebassets.build.json.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/staticwebassets.development.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/swae.build.ex.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVa.ADD892A5.Up2Date
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/refint/AsisyaVault API.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.pdb
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/AsisyaVault API.genruntimeconfig.cache
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/obj/Debug/net8.0/ref/AsisyaVault API.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/FluentValidation.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/FluentValidation.DependencyInjectionExtensions.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Humanizer.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.CodeAnalysis.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.CodeAnalysis.Workspaces.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Design.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Microsoft.Extensions.DependencyModel.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/Mono.TextTemplating.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.CodeDom.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.Composition.AttributedModel.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.Composition.Convention.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.Composition.Hosting.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.Composition.Runtime.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/System.Composition.TypedParts.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/daciros/Documentos/david/prueba tecnica/AsisyaVault API/AsisyaVault API/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
