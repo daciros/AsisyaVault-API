@@ -44,6 +44,7 @@ builder.Services.AddCors(options =>
 });
 
 // 4. Servicios, Repositorios, Seguridad y Validadores
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<AesBlockCryptoService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -100,6 +101,29 @@ using (var scope = app.Services.CreateScope())
     {
         logger.LogInformation("Verificando y aplicando migraciones pendientes de PostgreSQL...");
         db.Database.Migrate();
+
+        // Seed inicial de Roles y Usuario administrador si la tabla Users está vacía
+        if (!db.Roles.Any())
+        {
+            var adminRole = new AsisyaVault_API.Entities.Role { RoleName = "Admin", Description = "Administrador del sistema" };
+            var employeeRole = new AsisyaVault_API.Entities.Role { RoleName = "Empleado", Description = "Empleado (se registra automáticamente en Employees)" };
+            var clientRole = new AsisyaVault_API.Entities.Role { RoleName = "Cliente", Description = "Usuario cliente" };
+            db.Roles.AddRange(adminRole, employeeRole, clientRole);
+
+            var crypto = scope.ServiceProvider.GetRequiredService<AesBlockCryptoService>();
+            db.Users.Add(new AsisyaVault_API.Entities.User
+            {
+                Username = "admin",
+                Email = "admin@asisyavault.local",
+                PasswordHash = crypto.ComputeSha256Hex("Asisya2026!"),
+                FirstName = "Administrador",
+                LastName = "AsisyaVault",
+                RoleId = adminRole.RoleId,
+                IsActive = true
+            });
+            db.SaveChanges();
+        }
+
         logger.LogInformation("Base de datos sincronizada correctamente.");
     }
     catch (Exception ex)

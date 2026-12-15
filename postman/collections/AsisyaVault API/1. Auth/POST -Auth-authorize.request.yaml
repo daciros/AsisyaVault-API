@@ -1,0 +1,28 @@
+$kind: http-request
+name: POST /Auth/authorize (Pre-Autorización)
+url: "{{baseUrl}}/Auth/authorize"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "origin": "{{origin}}",
+      "ipAddress": "{{ipAddress}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200 OK', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      pm.test('Retorna authorizationId y token JWT', () => {
+        pm.expect(json.authorizationId).to.be.a('string').and.not.empty;
+        pm.expect(json.token).to.be.a('string').and.not.empty;
+      });
+      if (json.token) pm.environment.set('auth_token', json.token);
+      if (json.authorizationId) pm.environment.set('authorization_id', json.authorizationId);
+    language: text/javascript
+order: 500

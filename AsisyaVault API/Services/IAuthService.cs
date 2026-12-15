@@ -4,5 +4,6 @@ namespace AsisyaVault_API.Services;
 
 public interface IAuthService
 {
-    Task<LoginResponseDto?> LoginAsync(LoginRequestDto request, CancellationToken ct);
+    Task<AuthorizeResponseDto> AuthorizeAsync(AuthorizeRequestDto request, string resolvedIp, CancellationToken ct);
+    Task<LoginResponseDto?> LoginAsync(LoginRequestDto request, string authorizationBearerToken, CancellationToken ct);
 }

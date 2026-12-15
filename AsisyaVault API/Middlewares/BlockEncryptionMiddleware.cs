@@ -32,8 +32,10 @@ public class BlockEncryptionMiddleware
             return;
         }
 
-        var isLogin = context.Request.Path.Equals("/Auth/login", StringComparison.OrdinalIgnoreCase);
-        var activeKey = ResolveEncryptionKey(context, isLogin);
+        var isBootstrapAuth =
+            context.Request.Path.Equals("/Auth/authorize", StringComparison.OrdinalIgnoreCase) ||
+            context.Request.Path.Equals("/Auth/login", StringComparison.OrdinalIgnoreCase);
+        var activeKey = ResolveEncryptionKey(context, isBootstrapAuth);
         var shouldEncryptResponse = context.Request.Headers.TryGetValue("X-Encrypted", out var encHeader)
             && encHeader.ToString().Equals("true", StringComparison.OrdinalIgnoreCase);
 

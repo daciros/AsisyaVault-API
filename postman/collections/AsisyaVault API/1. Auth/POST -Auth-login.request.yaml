@@ -14,13 +14,15 @@ body:
       "criterio": "login"
     }
 auth:
-  type: noauth
+  type: bearer
+  credentials:
+    token: "{{auth_token}}"
 scripts:
   - type: afterResponse
     code: |-
       pm.test('Status 200 OK', () => pm.response.to.have.status(200));
       const json = pm.response.json();
-      pm.test('Retorna token JWT', () => pm.expect(json.token).to.be.a('string').and.not.empty);
+      pm.test('Retorna token JWT de sesión', () => pm.expect(json.token).to.be.a('string').and.not.empty);
       if (json.token) pm.environment.set('jwt_token', json.token);
     language: text/javascript
 order: 1000

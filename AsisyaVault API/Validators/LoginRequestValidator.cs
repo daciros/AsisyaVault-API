@@ -3,6 +3,15 @@ using FluentValidation;
 
 namespace AsisyaVault_API.Validators;
 
+public class AuthorizeRequestValidator : AbstractValidator<AuthorizeRequestDto>
+{
+    public AuthorizeRequestValidator()
+    {
+        RuleFor(x => x.Origin).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.IpAddress).MaximumLength(64);
+    }
+}
+
 public class LoginRequestValidator : AbstractValidator<LoginRequestDto>
 {
     public LoginRequestValidator()

@@ -1,5 +1,18 @@
 namespace AsisyaVault_API.DTOs;
 
+public record AuthorizeRequestDto(
+    string Origin,
+    string? IpAddress
+);
+
+public record AuthorizeResponseDto(
+    string AuthorizationId,
+    string Token,
+    string Origin,
+    string IpAddress,
+    DateTime ExpiresAt
+);
+
 public record LoginRequestDto(
     string Username,
     string Password,

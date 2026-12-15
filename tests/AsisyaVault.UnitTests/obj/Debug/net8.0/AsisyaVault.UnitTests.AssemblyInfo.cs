@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AsisyaVault.UnitTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+110180794add83df515e5063ac1b63eb64f36d36")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b088f2593dccb1cc5307d5b497826d3f6dec009c")]
 [assembly: System.Reflection.AssemblyProductAttribute("AsisyaVault.UnitTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AsisyaVault.UnitTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

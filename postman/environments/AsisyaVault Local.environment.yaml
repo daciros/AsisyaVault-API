@@ -2,6 +2,14 @@ name: AsisyaVault Local
 values:
   - key: baseUrl
     value: 'https://localhost:7168'
+  - key: origin
+    value: Postman
+  - key: ipAddress
+    value: 127.0.0.1
+  - key: auth_token
+    value: ''
+  - key: authorization_id
+    value: ''
   - key: username
     value: admin
   - key: password
