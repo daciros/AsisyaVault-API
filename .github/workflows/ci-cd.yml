@@ -1,0 +1,32 @@
+name: AsisyaVault API CI/CD
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-ci:
+    name: Build, Test & Docker (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore "AsisyaVault API.sln"
+
+      - name: Build solution
+        run: dotnet build "AsisyaVault API.sln" --no-restore --configuration Release
+
+      - name: Run unit tests
+        run: dotnet test "AsisyaVault API.sln" --no-build --configuration Release
+
+      - name: Build Docker image
+        run: docker build -f "AsisyaVault API/Dockerfile" -t ghcr.io/daciros/asisyavault-api:${{ github.sha }} .
