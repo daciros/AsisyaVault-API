@@ -1,3 +1,4 @@
+using System.Text;
 using AsisyaVault_API.DTOs;
 using AsisyaVault_API.Services;
 using FluentValidation;
@@ -47,6 +48,39 @@ public class CustomersController : ControllerBase
 
         var created = await _service.CreateAsync(dto, ct);
         return Created($"/Customers/{created.CustomerId}", created);
+    }
+
+    [HttpPost("/Customers/bulk")]
+    public async Task<ActionResult<BulkImportResponseDto>> BulkCreate(
+        [FromBody] IReadOnlyList<CreateCustomerDto> items,
+        CancellationToken ct)
+    {
+        if (items is null || items.Count == 0)
+            return BadRequest(new { message = "Debe enviar al menos un cliente." });
+
+        var result = await _service.BulkCreateAsync(items, ct);
+        return Ok(result);
+    }
+
+    [HttpPost("/Customers/bulk/csv")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<BulkImportResponseDto>> BulkImportCsv(
+        IFormFile file,
+        CancellationToken ct)
+    {
+        if (file is null || file.Length == 0)
+            return BadRequest(new { message = "Debe seleccionar un archivo CSV válido." });
+
+        await using var stream = file.OpenReadStream();
+        var result = await _service.BulkImportCsvAsync(stream, ct);
+        return Ok(result);
+    }
+
+    [HttpGet("/Customers/bulk/template")]
+    public IActionResult DownloadCsvTemplate()
+    {
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(_service.GetCsvTemplate())).ToArray();
+        return File(bytes, "text/csv; charset=utf-8", "customers_template.csv");
     }
 
     [HttpPut("/Customers/{id}")]

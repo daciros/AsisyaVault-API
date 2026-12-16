@@ -1,6 +1,8 @@
 using AsisyaVault_API.DTOs;
 using AsisyaVault_API.Entities;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using NpgsqlTypes;
 
 namespace AsisyaVault_API.Persistence.Repositories;
 
@@ -10,6 +12,7 @@ public interface ISupplierRepository
     Task<Supplier?> GetByIdAsync(string id, CancellationToken ct);
     Task<Supplier?> GetByIdTrackedAsync(string id, CancellationToken ct);
     Task AddAsync(Supplier supplier, CancellationToken ct);
+    Task BulkInsertAsync(IEnumerable<Supplier> suppliers, CancellationToken ct);
     Task UpdateAsync(Supplier supplier, CancellationToken ct);
     Task DeleteAsync(Supplier supplier, CancellationToken ct);
 }
@@ -71,6 +74,48 @@ public class SupplierRepository : ISupplierRepository
         _context.Suppliers.Add(supplier);
         await _context.SaveChangesAsync(ct);
     }
+
+    public async Task BulkInsertAsync(IEnumerable<Supplier> suppliers, CancellationToken ct)
+    {
+        if (_context.Database.GetDbConnection() is not NpgsqlConnection conn)
+        {
+            await _context.Suppliers.AddRangeAsync(suppliers, ct);
+            await _context.SaveChangesAsync(ct);
+            return;
+        }
+
+        if (conn.State != System.Data.ConnectionState.Open)
+            await conn.OpenAsync(ct);
+
+        const string copySql = @"
+            COPY ""Suppliers"" (""SupplierId"", ""CompanyName"", ""ContactName"", ""ContactTitle"", ""Address"", ""City"", ""Region"", ""PostalCode"", ""Country"", ""Phone"", ""Fax"", ""HomePage"", ""EncryptionKeyId"", ""CreatedAt"")
+            FROM STDIN (FORMAT BINARY)";
+
+        await using var writer = await conn.BeginBinaryImportAsync(copySql, ct);
+        foreach (var s in suppliers)
+        {
+            await writer.StartRowAsync(ct);
+            await writer.WriteAsync(s.SupplierId, NpgsqlDbType.Text, ct);
+            await writer.WriteAsync(s.CompanyName, NpgsqlDbType.Text, ct);
+            await WriteNullableTextAsync(writer, s.ContactName, ct);
+            await WriteNullableTextAsync(writer, s.ContactTitle, ct);
+            await WriteNullableTextAsync(writer, s.Address, ct);
+            await WriteNullableTextAsync(writer, s.City, ct);
+            await WriteNullableTextAsync(writer, s.Region, ct);
+            await WriteNullableTextAsync(writer, s.PostalCode, ct);
+            await WriteNullableTextAsync(writer, s.Country, ct);
+            await WriteNullableTextAsync(writer, s.Phone, ct);
+            await WriteNullableTextAsync(writer, s.Fax, ct);
+            await WriteNullableTextAsync(writer, s.HomePage, ct);
+            await writer.WriteAsync(s.EncryptionKeyId, NpgsqlDbType.Text, ct);
+            await writer.WriteAsync(DateTime.SpecifyKind(s.CreatedAt, DateTimeKind.Utc), NpgsqlDbType.TimestampTz, ct);
+        }
+
+        await writer.CompleteAsync(ct);
+    }
+
+    private static Task WriteNullableTextAsync(NpgsqlBinaryImporter writer, string? value, CancellationToken ct) =>
+        value is null ? writer.WriteNullAsync(ct) : writer.WriteAsync(value, NpgsqlDbType.Text, ct);
 
     public async Task UpdateAsync(Supplier supplier, CancellationToken ct)
     {

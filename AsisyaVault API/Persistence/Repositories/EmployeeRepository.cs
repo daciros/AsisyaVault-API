@@ -1,6 +1,8 @@
 using AsisyaVault_API.DTOs;
 using AsisyaVault_API.Entities;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using NpgsqlTypes;
 
 namespace AsisyaVault_API.Persistence.Repositories;
 
@@ -10,6 +12,7 @@ public interface IEmployeeRepository
     Task<Employee?> GetByIdAsync(string id, CancellationToken ct);
     Task<Employee?> GetByIdTrackedAsync(string id, CancellationToken ct);
     Task AddAsync(Employee employee, CancellationToken ct);
+    Task BulkInsertAsync(IEnumerable<Employee> employees, CancellationToken ct);
     Task UpdateAsync(Employee employee, CancellationToken ct);
     Task DeleteAsync(Employee employee, CancellationToken ct);
 }
@@ -80,6 +83,58 @@ public class EmployeeRepository : IEmployeeRepository
         _context.Employees.Add(employee);
         await _context.SaveChangesAsync(ct);
     }
+
+    public async Task BulkInsertAsync(IEnumerable<Employee> employees, CancellationToken ct)
+    {
+        if (_context.Database.GetDbConnection() is not NpgsqlConnection conn)
+        {
+            await _context.Employees.AddRangeAsync(employees, ct);
+            await _context.SaveChangesAsync(ct);
+            return;
+        }
+
+        if (conn.State != System.Data.ConnectionState.Open)
+            await conn.OpenAsync(ct);
+
+        const string copySql = @"
+            COPY ""Employees"" (""EmployeeId"", ""LastName"", ""FirstName"", ""Title"", ""TitleOfCourtesy"", ""BirthDate"", ""HireDate"", ""Address"", ""City"", ""Region"", ""PostalCode"", ""Country"", ""HomePhone"", ""Extension"", ""Notes"", ""ReportsTo"", ""EncryptionKeyId"", ""CreatedAt"")
+            FROM STDIN (FORMAT BINARY)";
+
+        await using var writer = await conn.BeginBinaryImportAsync(copySql, ct);
+        foreach (var e in employees)
+        {
+            await writer.StartRowAsync(ct);
+            await writer.WriteAsync(e.EmployeeId, NpgsqlDbType.Text, ct);
+            await writer.WriteAsync(e.LastName, NpgsqlDbType.Text, ct);
+            await writer.WriteAsync(e.FirstName, NpgsqlDbType.Text, ct);
+            await WriteNullableTextAsync(writer, e.Title, ct);
+            await WriteNullableTextAsync(writer, e.TitleOfCourtesy, ct);
+            if (e.BirthDate.HasValue)
+                await writer.WriteAsync(DateTime.SpecifyKind(e.BirthDate.Value, DateTimeKind.Utc), NpgsqlDbType.TimestampTz, ct);
+            else
+                await writer.WriteNullAsync(ct);
+            if (e.HireDate.HasValue)
+                await writer.WriteAsync(DateTime.SpecifyKind(e.HireDate.Value, DateTimeKind.Utc), NpgsqlDbType.TimestampTz, ct);
+            else
+                await writer.WriteNullAsync(ct);
+            await WriteNullableTextAsync(writer, e.Address, ct);
+            await WriteNullableTextAsync(writer, e.City, ct);
+            await WriteNullableTextAsync(writer, e.Region, ct);
+            await WriteNullableTextAsync(writer, e.PostalCode, ct);
+            await WriteNullableTextAsync(writer, e.Country, ct);
+            await WriteNullableTextAsync(writer, e.HomePhone, ct);
+            await WriteNullableTextAsync(writer, e.Extension, ct);
+            await WriteNullableTextAsync(writer, e.Notes, ct);
+            await WriteNullableTextAsync(writer, e.ReportsTo, ct);
+            await writer.WriteAsync(e.EncryptionKeyId, NpgsqlDbType.Text, ct);
+            await writer.WriteAsync(DateTime.SpecifyKind(e.CreatedAt, DateTimeKind.Utc), NpgsqlDbType.TimestampTz, ct);
+        }
+
+        await writer.CompleteAsync(ct);
+    }
+
+    private static Task WriteNullableTextAsync(NpgsqlBinaryImporter writer, string? value, CancellationToken ct) =>
+        value is null ? writer.WriteNullAsync(ct) : writer.WriteAsync(value, NpgsqlDbType.Text, ct);
 
     public async Task UpdateAsync(Employee employee, CancellationToken ct)
     {

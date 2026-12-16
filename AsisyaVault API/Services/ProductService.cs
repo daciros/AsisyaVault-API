@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using AsisyaVault_API.DTOs;
 using AsisyaVault_API.Entities;
 using AsisyaVault_API.Persistence.Repositories;
@@ -76,6 +77,64 @@ public class ProductService : IProductService
 
         return new BulkProductResponseDto(dto.Count, category.CategoryId, sw.ElapsedMilliseconds);
     }
+
+    public async Task<BulkImportResponseDto> BulkImportCsvAsync(Stream csvStream, string? defaultCategoryId, CancellationToken ct)
+    {
+        var sw = Stopwatch.StartNew();
+        var now = DateTime.UtcNow;
+        var (_, rows) = await CsvHelperUtil.ParseAsync(csvStream, ct);
+        var errors = new List<string>();
+        var validProducts = new List<Product>(rows.Count);
+
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var r = rows[i];
+            var name = CsvHelperUtil.GetOptional(r, "ProductName", "Nombre");
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                errors.Add($"Fila #{i + 2}: ProductName es obligatorio.");
+                continue;
+            }
+
+            var categoryId = CsvHelperUtil.GetOptional(r, "CategoryId", "CategoriaId") ?? defaultCategoryId;
+            if (string.IsNullOrWhiteSpace(categoryId))
+            {
+                errors.Add($"Fila #{i + 2}: CategoryId es obligatorio (o seleccione una categoría por defecto).");
+                continue;
+            }
+
+            decimal.TryParse(CsvHelperUtil.GetOptional(r, "UnitPrice", "Precio"), NumberStyles.Any, CultureInfo.InvariantCulture, out var price);
+            short.TryParse(CsvHelperUtil.GetOptional(r, "UnitsInStock", "Stock"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var stock);
+            bool.TryParse(CsvHelperUtil.GetOptional(r, "Discontinued", "Descontinuado"), out var discontinued);
+
+            validProducts.Add(new Product
+            {
+                ProductId = Guid.NewGuid().ToString(),
+                ProductName = name,
+                CategoryId = categoryId,
+                UnitPrice = price,
+                UnitsInStock = stock,
+                UnitsOnOrder = 0,
+                ReorderLevel = 10,
+                Discontinued = discontinued,
+                EncryptionKeyId = "layer4:bulk",
+                CreatedAt = now
+            });
+        }
+
+        if (validProducts.Count > 0)
+            await _productRepository.BulkInsertProductsAsync(validProducts, ct);
+
+        sw.Stop();
+        return new BulkImportResponseDto(validProducts.Count, errors.Count, sw.ElapsedMilliseconds, errors);
+    }
+
+    public string GetCsvTemplate() =>
+        string.Join("\n",
+            "ProductName,UnitPrice,UnitsInStock,Discontinued,CategoryId",
+            "Servidor Rack Dell PowerEdge R750,4850.00,15,false,",
+            "Instancia Cloud Kubernetes Cluster Pro,1250.50,100,false,"
+        ) + "\n";
 
     public async Task<PagedResultDto<ProductResponseDto>> GetPagedAsync(ProductFilterDto filter, CancellationToken ct)
     {

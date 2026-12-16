@@ -39,8 +39,8 @@ public class BlockEncryptionMiddleware
         var shouldEncryptResponse = context.Request.Headers.TryGetValue("X-Encrypted", out var encHeader)
             && encHeader.ToString().Equals("true", StringComparison.OrdinalIgnoreCase);
 
-        // 1. Descifrar Request.Body si viene cifrado por bloques
-        if (context.Request.ContentLength > 0)
+        // 1. Descifrar Request.Body si viene cifrado por bloques (omitir multipart/form-data para carga de archivos CSV)
+        if (context.Request.ContentLength > 0 && !context.Request.HasFormContentType)
         {
             using var reader = new StreamReader(context.Request.Body, Encoding.UTF8, leaveOpen: true);
             var rawBody = (await reader.ReadToEndAsync()).Trim();
@@ -77,6 +77,14 @@ public class BlockEncryptionMiddleware
         context.Response.Body = responseBody;
 
         await _next(context);
+
+        if (context.Response.ContentType?.StartsWith("text/csv", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            context.Response.Body.Seek(0, SeekOrigin.Begin);
+            await context.Response.Body.CopyToAsync(originalBodyStream);
+            context.Response.Body = originalBodyStream;
+            return;
+        }
 
         context.Response.Body.Seek(0, SeekOrigin.Begin);
         var plainResponse = await new StreamReader(context.Response.Body, Encoding.UTF8).ReadToEndAsync();

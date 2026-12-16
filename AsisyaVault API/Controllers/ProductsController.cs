@@ -1,3 +1,4 @@
+using System.Text;
 using AsisyaVault_API.DTOs;
 using AsisyaVault_API.Services;
 using FluentValidation;
@@ -81,6 +82,28 @@ public class ProductsController : ControllerBase
         {
             return NotFound(new { message = ex.Message });
         }
+    }
+
+    [HttpPost("/Product/bulk/csv")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<BulkImportResponseDto>> BulkImportCsv(
+        IFormFile file,
+        [FromQuery] string? categoryId,
+        CancellationToken ct)
+    {
+        if (file is null || file.Length == 0)
+            return BadRequest(new { message = "Debe seleccionar un archivo CSV válido." });
+
+        await using var stream = file.OpenReadStream();
+        var result = await _productService.BulkImportCsvAsync(stream, categoryId, ct);
+        return Ok(result);
+    }
+
+    [HttpGet("/Product/bulk/template")]
+    public IActionResult DownloadCsvTemplate()
+    {
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(_productService.GetCsvTemplate())).ToArray();
+        return File(bytes, "text/csv; charset=utf-8", "products_template.csv");
     }
 
     [HttpPut("/Products/{id}")]
