@@ -33,10 +33,10 @@ flowchart LR
 
 Todos los módulos principales soportan inserción masiva de alto rendimiento y descarga de plantilla CSV editable:
 
-- **Proveedores (`Suppliers`):** `POST /Suppliers/bulk`, `POST /Suppliers/bulk/csv`, `GET /Suppliers/bulk/template` (ejemplo: [suppliers_template.csv](../docs/samples/suppliers_template.csv))
-- **Clientes (`Customers`):** `POST /Customers/bulk`, `POST /Customers/bulk/csv`, `GET /Customers/bulk/template` (ejemplo: [customers_template.csv](../docs/samples/customers_template.csv))
-- **Empleados (`Employees`):** `POST /Employees/bulk`, `POST /Employees/bulk/csv`, `GET /Employees/bulk/template` (ejemplo: [employees_template.csv](../docs/samples/employees_template.csv))
-- **Productos (`Products`):** `POST /Product/bulk` (100.000+ registros), `POST /Product/bulk/csv`, `GET /Product/bulk/template` (ejemplo: [products_template.csv](../docs/samples/products_template.csv))
+- **Proveedores (`Suppliers`):** `POST /Suppliers/bulk`, `POST /Suppliers/bulk/csv`, `GET /Suppliers/bulk/template` (ejemplo: [suppliers_template.csv](docs/samples/suppliers_template.csv))
+- **Clientes (`Customers`):** `POST /Customers/bulk`, `POST /Customers/bulk/csv`, `GET /Customers/bulk/template` (ejemplo: [customers_template.csv](docs/samples/customers_template.csv))
+- **Empleados (`Employees`):** `POST /Employees/bulk`, `POST /Employees/bulk/csv`, `GET /Employees/bulk/template` (ejemplo: [employees_template.csv](docs/samples/employees_template.csv))
+- **Productos (`Products`):** `POST /Product/bulk` (100.000+ registros), `POST /Product/bulk/csv`, `GET /Product/bulk/template` (ejemplo: [products_template.csv](docs/samples/products_template.csv))
 
 ---
 
@@ -87,4 +87,4 @@ dotnet run
 
 - **Swagger:** `https://localhost:7168/swagger` (o `http://localhost:8080/swagger` con Docker).
 - **Flujo inicial:** `POST /Auth/authorize` -> `POST /Auth/login` (`admin` / `Asisya2026!`) -> endpoints protegidos.
-- **Manuales:** [Manual de Integración](../docs/MANUAL_INTEGRACION.md) · [Manual de Despliegue](../docs/MANUAL_DESPLIEGUE.md)
+- **Manuales:** [Manual de Integración](docs/MANUAL_INTEGRACION.md) · [Manual de Despliegue](docs/MANUAL_DESPLIEGUE.md)
